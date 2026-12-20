@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>DidiHomesLagos | Invoice Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-icon">⌂</span>
+    <div>
+      <h2>DidiHomes<span>Lagos</span></h2>
+      <small>LUXURY SHORTLETS & APARTMENTS</small>
+    </div>
+  </div>
+  <span class="online">● INVOICE STUDIO</span>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <p class="eyebrow">WELCOME TO YOUR BUSINESS DASHBOARD</p>
+    <h1>Create professional<br><span>booking invoices.</span></h1>
+    <p>Generate beautiful invoices for your apartment bookings in seconds.</p>
+  </section>
+
+  <section class="stats">
+    <div class="stat-card">
+      <span>BUSINESS</span>
+      <h3>DidiHomesLagos</h3>
+    </div>
+    <div class="stat-card">
+      <span>INVOICE TYPE</span>
+      <h3>Booking Invoice</h3>
+    </div>
+  </section>
+
+  <section class="workspace">
+
+    <div class="form-panel">
+      <div class="section-heading">
+        <span class="number">01</span>
+        <div>
+          <h2>Invoice Information</h2>
+          <p>Enter your customer's booking details.</p>
+        </div>
+      </div>
+
+      <form id="invoiceForm">
+
+        <label>Customer Full Name</label>
+        <input id="customer" type="text" placeholder="Enter customer name" required>
+
+        <label>Customer Phone Number</label>
+        <input id="customerPhone" type="tel" placeholder="Enter phone number">
+
+        <label>Customer Email</label>
+        <input id="customerEmail" type="email" placeholder="Enter email (optional)">
+
+        <div class="form-divider"></div>
+
+        <div class="section-heading">
+          <span class="number">02</span>
+          <div>
+            <h2>Apartment Details</h2>
+            <p>Information about the accommodation.</p>
+          </div>
+        </div>
+
+        <label>Apartment Name</label>
+        <input id="apartment" type="text" placeholder="e.g. 2 Bedroom Luxury Apartment" required>
+
+        <label>Apartment Location</label>
+        <input id="location" type="text" placeholder="Enter apartment location">
+
+        <div class="two-columns">
+          <div>
+            <label>Check-in Date</label>
+            <input id="checkin" type="date" required>
+          </div>
+          <div>
+            <label>Check-out Date</label>
+            <input id="checkout" type="date" required>
+          </div>
+        </div>
+
+        <label>Booking Amount (₦)</label>
+        <input id="amount" type="number" min="0" step="0.01" placeholder="Enter amount" required>
+
+        <label>Payment Status</label>
+        <select id="paymentStatus">
+          <option value="Pending">Pending</option>
+          <option value="Paid">Paid</option>
+          <option value="Part Payment">Part Payment</option>
+        </select>
+
+        <label>Additional Information</label>
+        <textarea id="notes" placeholder="Add special instructions or booking notes"></textarea>
+
+        <button type="submit" class="generate-btn">
+          Generate Invoice <span>→</span>
+        </button>
+
+      </form>
+    </div>
+
+    <div class="preview-panel">
+      <div class="preview-heading">
+        <div>
+          <span class="number">03</span>
+          <h2>Invoice Preview</h2>
+        </div>
+        <span class="preview-label">LIVE PREVIEW</span>
+      </div>
+
+      <div id="invoice" class="invoice">
+
+        <div class="invoice-header">
+          <div>
+            <h2>DidiHomes<span>Lagos</span></h2>
+            <p>LAGOS SHORTLETS | RENTALS | SALE</p>
+            <small>Your comfort, our priority.</small>
+          </div>
+          <div class="house-icon">⌂</div>
+        </div>
+
+        <div class="invoice-title">
+          <h1>INVOICE</h1>
+          <p>BOOKING CONFIRMATION & PAYMENT DETAILS</p>
+        </div>
+
+        <div class="invoice-meta">
+          <div>
+            <small>INVOICE NUMBER</small>
+            <strong id="outNumber">DHL-0001</strong>
+          </div>
+          <div>
+            <small>DATE ISSUED</small>
+            <strong id="outDate">--</strong>
+          </div>
+        </div>
+
+        <div class="invoice-details">
+          <div>
+            <h3>CUSTOMER DETAILS</h3>
+            <p id="outCustomer">Customer name</p>
+            <p id="outPhone">Phone number</p>
+            <p id="outEmail">Email address</p>
+          </div>
+          <div>
+            <h3>APARTMENT DETAILS</h3>
+            <p id="outApartment">Apartment name</p>
+            <p id="outLocation">Apartment location</p>
+          </div>
+        </div>
+
+        <div class="stay-details">
+          <div>
+            <small>CHECK-IN</small>
+            <strong id="outCheckin">--</strong>
+          </div>
+          <div>
+            <small>CHECK-OUT</small>
+            <strong id="outCheckout">--</strong>
+          </div>
+        </div>
+
+        <div class="total-section">
+          <div>
+            <small>BOOKING AMOUNT</small>
+            <h2 id="outAmount">₦0</h2>
+          </div>
+          <div class="payment-box">
+            <small>PAYMENT STATUS</small>
+            <strong id="outStatus">PENDING</strong>
+          </div>
+        </div>
+
+        <div class="notes-section">
+          <h3>ADDITIONAL INFORMATION</h3>
+          <p id="outNotes">Thank you for choosing DidiHomesLagos.</p>
+        </div>
+
+        <div class="invoice-footer">
+          <h3>Thank you for choosing DidiHomesLagos!</h3>
+          <p>For enquiries and reservations, contact us.</p>
+          <strong>+234 07041471778</strong>
+          <p>@didihomeslagos</p>
+        </div>
+
+      </div>
+
+      <div class="invoice-actions">
+        <button type="button" id="printBtn">Print / Save PDF</button>
+        <button type="button" id="whatsappBtn">Share on WhatsApp</button>
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 DidiHomesLagos. All Rights Reserved.</p>
+  <small>Designed with care for your business.</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
